@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionSort Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-recycle brand-icon"></i>
+                <span class="brand-text">VisionSort</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/" class="nav-link active">
+                <i class="fa-solid fa-gauge-high"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#classify-section" class="nav-link">
+                <i class="fa-solid fa-camera"></i>
+                <span>Classify Waste</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-video"></i>
+                <span>Live Camera</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>History</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Statistics</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-book"></i>
+                <span>Recycling Guide</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>About</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-promo">
+            <div class="promo-icon">
+                <i class="fa-solid fa-earth-americas"></i>
+            </div>
+            <p class="promo-title">Keep It Green!</p>
+            <p class="promo-text">Every item you sort correctly helps protect our planet for future generations.</p>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="greeting">
+                    <h1>Welcome back, User! <i class="fa-solid fa-leaf greet-leaf"></i></h1>
+                    <p>AI-Powered Waste Classification System</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="header-icon-btn" id="themeBtn" aria-label="Toggle theme">
+                    <i class="fa-regular fa-sun"></i>
+                </button>
+                <button class="header-icon-btn notif-btn" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge">3</span>
+                </button>
+                <div class="user-profile">
+                    <div class="user-avatar">U</div>
+                    <span class="user-name">User</span>
+                    <i class="fa-solid fa-chevron-down user-chevron"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Row -->
+        <section class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon-wrap total">
+                    <i class="fa-solid fa-image"></i>
+                </div>
+                <div class="stat-body">
+                    <p class="stat-label">Total Images Processed</p>
+                    <h2 class="stat-number" id="statTotal">0</h2>
+                    <span class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> +12.5% from yesterday</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon-wrap plastic">
+                    <i class="fa-solid fa-bottle-water"></i>
+                </div>
+                <div class="stat-body">
+                    <p class="stat-label">Plastic</p>
+                    <h2 class="stat-number" id="statPlastic">0</h2>
+                    <span class="stat-pct">0%</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon-wrap paper">
+                    <i class="fa-solid fa-file-lines"></i>
+                </div>
+                <div class="stat-body">
+                    <p class="stat-label">Paper</p>
+                    <h2 class="stat-number" id="statPaper">0</h2>
+                    <span class="stat-pct">0%</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon-wrap glass">
+                    <i class="fa-solid fa-wine-bottle"></i>
+                </div>
+                <div class="stat-body">
+                    <p class="stat-label">Glass</p>
+                    <h2 class="stat-number" id="statGlass">0</h2>
+                    <span class="stat-pct">0%</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon-wrap metal">
+                    <i class="fa-solid fa-can-food"></i>
+                </div>
+                <div class="stat-body">
+                    <p class="stat-label">Metal</p>
+                    <h2 class="stat-number" id="statMetal">0</h2>
+                    <span class="stat-pct">0%</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon-wrap trash">
+                    <i class="fa-solid fa-trash-can"></i>
+                </div>
+                <div class="stat-body">
+                    <p class="stat-label">Trash</p>
+                    <h2 class="stat-number" id="statTrash">0</h2>
+                    <span class="stat-pct">0%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Middle Row -->
+        <section class="middle-row" id="classify-section">
+
+            <!-- Classify Waste -->
+            <div class="card classify-card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-wand-magic-sparkles"></i> Classify Waste</h3>
+                </div>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-inner" id="uploadInner">
+                        <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                        <p class="upload-text">Drag &amp; drop an image here</p>
+                        <span class="upload-or">or</span>
+                        <button type="button" class="btn-choose" id="chooseFileBtn">Choose File</button>
+                        <input type="file" id="fileInput" accept="image/jpeg,image/jpg,image/png" hidden>
+                        <p class="upload-hint">Supports: JPG, PNG, JPEG (Max 5MB)</p>
+                    </div>
+                    <div class="upload-loading hidden" id="uploadLoading">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        <p>Analyzing image with AI...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prediction Result -->
+            <div class="card prediction-card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-microchip"></i> Prediction Result</h3>
+                </div>
+                <div class="prediction-body" id="predictionBody">
+                    <div class="prediction-empty" id="predictionEmpty">
+                        <i class="fa-solid fa-image"></i>
+                        <p>Upload an image to see prediction results</p>
+                    </div>
+                    <div class="prediction-result hidden" id="predictionResult">
+                        <div class="result-image-wrap">
+                            <img id="resultImage" src="" alt="Uploaded waste image">
+                        </div>
+                        <div class="result-details">
+                            <span class="prediction-badge">PREDICTION</span>
+                            <div class="prediction-name-row">
+                                <h2 id="resultCategory">Plastic</h2>
+                                <i class="fa-solid fa-recycle result-recycle-icon" id="resultIcon"></i>
+                            </div>
+                            <p class="confidence-label">Confidence Score: <strong id="resultConfidence">94.2%</strong>
+                            </p>
+                            <div class="confidence-track">
+                                <div class="confidence-bar" id="confidenceBar"></div>
+                            </div>
+                            <button class="btn-recyclable" id="recyclableBtn">
+                                <i class="fa-solid fa-recycle"></i> Recyclable
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recycling Suggestion -->
+            <div class="card suggestion-card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-lightbulb"></i> Recycling Suggestion</h3>
+                </div>
+                <div class="suggestion-body" id="suggestionBody">
+                    <div class="suggestion-empty" id="suggestionEmpty">
+                        <i class="fa-solid fa-seedling"></i>
+                        <p>Recycling tips will appear here after classification</p>
+                    </div>
+                    <div class="suggestion-content hidden" id="suggestionContent">
+                        <div class="suggestion-header">
+                            <i class="fa-solid fa-trash-can suggestion-bin-icon"></i>
+                            <h4 id="suggestionTitle">Dispose in Plastic Recycling Bin</h4>
+                        </div>
+                        <div class="suggestion-why">
+                            <p class="why-label">Why?</p>
+                            <p class="why-text" id="suggestionWhy">Plastic can take 450+ years to decompose in
+                                landfills.</p>
+                        </div>
+                        <div class="suggestion-visual">
+                            <div class="recycle-bin-illustration" id="binIllustration">
+                                <i class="fa-solid fa-recycle"></i>
+                            </div>
+                        </div>
+                        <div class="impact-box">
+                            <i class="fa-solid fa-leaf impact-leaf"></i>
+                            <div>
+                                <p class="impact-title">Environmental Impact</p>
+                                <p class="impact-text" id="suggestionImpact">Recycling 1 ton of plastic saves 5,774 kWh
+                                    of energy.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Row -->
+        <section class="bottom-row">
+
+            <!-- Waste Distribution -->
+            <div class="card chart-card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-chart-pie"></i> Waste Distribution</h3>
+                </div>
+                <div class="chart-wrap">
+                    <canvas id="distributionChart"></canvas>
+                    <ul class="chart-legend" id="chartLegend">
+                        <li><span class="legend-dot plastic"></span> Plastic <strong id="legendPlastic">432</strong>
+                        </li>
+                        <li><span class="legend-dot paper"></span> Paper <strong id="legendPaper">298</strong></li>
+                        <li><span class="legend-dot glass"></span> Glass <strong id="legendGlass">210</strong></li>
+                        <li><span class="legend-dot metal"></span> Metal <strong id="legendMetal">185</strong></li>
+                        <li><span class="legend-dot trash"></span> Trash <strong id="legendTrash">123</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Recent Predictions -->
+            <div class="card recent-card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Predictions</h3>
+                </div>
+                <ul class="recent-list" id="recentList">
+                    {% if recent %}
+                    {% for item in recent %}
+                    <li class="recent-item">
+                        <img src="{{ item.image_url }}" alt="{{ item.filename }}" class="recent-thumb">
+                        <div class="recent-info">
+                            <p class="recent-name">{{ item.filename }}</p>
+                            <span class="recent-badge {{ item.prediction }}">{{ item.prediction | capitalize }}</span>
+                        </div>
+                        <span class="recent-confidence {{ item.prediction }}">{{ item.confidence }}%</span>
+                        <span class="recent-time">{{ item.time }}</span>
+                    </li>
+                    {% endfor %}
+                    {% else %}
+                    <li class="recent-item demo">
+                        <div class="recent-thumb demo-thumb plastic"><i class="fa-solid fa-bottle-water"></i></div>
+                        <div class="recent-info">
+                            <p class="recent-name">plastic_bottle.jpg</p>
+                            <span class="recent-badge plastic">Plastic</span>
+                        </div>
+                        <span class="recent-confidence plastic">94.2%</span>
+                        <span class="recent-time">2 mins ago</span>
+                    </li>
+                    <li class="recent-item demo">
+                        <div class="recent-thumb demo-thumb paper"><i class="fa-solid fa-file-lines"></i></div>
+                        <div class="recent-info">
+                            <p class="recent-name">newspaper.jpg</p>
+                            <span class="recent-badge paper">Paper</span>
+                        </div>
+                        <span class="recent-confidence paper">91.8%</span>
+                        <span class="recent-time">5 mins ago</span>
+                    </li>
+                    <li class="recent-item demo">
+                        <div class="recent-thumb demo-thumb glass"><i class="fa-solid fa-wine-bottle"></i></div>
+                        <div class="recent-info">
+                            <p class="recent-name">glass_jar.jpg</p>
+                            <span class="recent-badge glass">Glass</span>
+                        </div>
+                        <span class="recent-confidence glass">96.1%</span>
+                        <span class="recent-time">8 mins ago</span>
+                    </li>
+                    <li class="recent-item demo">
+                        <div class="recent-thumb demo-thumb metal"><i class="fa-solid fa-can-food"></i></div>
+                        <div class="recent-info">
+                            <p class="recent-name">soda_can.jpg</p>
+                            <span class="recent-badge metal">Metal</span>
+                        </div>
+                        <span class="recent-confidence metal">89.5%</span>
+                        <span class="recent-time">12 mins ago</span>
+                    </li>
+                    <li class="recent-item demo">
+                        <div class="recent-thumb demo-thumb trash"><i class="fa-solid fa-trash-can"></i></div>
+                        <div class="recent-info">
+                            <p class="recent-name">food_wrapper.jpg</p>
+                            <span class="recent-badge trash">Trash</span>
+                        </div>
+                        <span class="recent-confidence trash">87.3%</span>
+                        <span class="recent-time">15 mins ago</span>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            <!-- Quick Tips -->
+            <div class="card tips-card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-circle-question"></i> Quick Tips</h3>
+                </div>
+                <ul class="tips-list">
+                    <li class="tip-item">
+                        <div class="tip-icon plastic"><i class="fa-solid fa-bottle-water"></i></div>
+                        <div>
+                            <p class="tip-title">Rinse before recycling</p>
+                            <p class="tip-desc">Clean containers prevent contamination of recycling streams.</p>
+                        </div>
+                    </li>
+                    <li class="tip-item">
+                        <div class="tip-icon paper"><i class="fa-solid fa-box"></i></div>
+                        <div>
+                            <p class="tip-title">Flatten paper &amp; cardboard</p>
+                            <p class="tip-desc">Flattening saves space and improves sorting efficiency.</p>
+                        </div>
+                    </li>
+                    <li class="tip-item">
+                        <div class="tip-icon glass"><i class="fa-solid fa-recycle"></i></div>
+                        <div>
+                            <p class="tip-title">Recycle regularly</p>
+                            <p class="tip-desc">Consistent recycling habits make the biggest environmental impact.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 VisionSort. All rights reserved. | Made with <i class="fa-solid fa-heart footer-heart"></i>
+                for a cleaner planet.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+
+</html>

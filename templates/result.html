@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Result</title>
+</head>
+
+<body>
+
+    <h1>
+        Classification Result
+    </h1>
+
+    <img src="/{{ image_path }}" width="300">
+
+    <h2>
+        Prediction:
+        {{ prediction }}
+    </h2>
+
+    <h3>
+        Confidence:
+        {{ confidence }}%
+    </h3>
+
+    <h3>
+        Recommendation:
+        {{ recommendation }}
+    </h3>
+
+    <a href="/classify">
+        Classify Another Image
+    </a>
+
+</body>
+
+</html>
